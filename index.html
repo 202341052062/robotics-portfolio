@@ -1,112 +1,70 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>郑汪楠 · 嵌入式与机器人作品集</title>
-<meta name="description" content="郑汪楠，集美大学诚毅学院通信工程 2027 届。查看 ESP-Hi、VitaSeeker、双臂家庭机器人等 7 个项目的原型、个人分工、竞赛成果和 C / Python 实验。">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="郑汪楠，集美大学诚毅学院通信工程 2027 届。通过整机照片、机械结构、网页界面与源代码，了解 7 个嵌入式和机器人项目。">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="郑汪楠 · 嵌入式与机器人作品集">
-<meta property="og:description" content="从双轮平衡到多传感器融合，查看七个硬件项目和三个交互实验。">
-<meta property="og:image" content="https://202341052062.github.io/robotics-portfolio/images/esp-hi.webp">
-<link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="styles.css">
-<script defer src="main.js"></script>
+<meta property="og:description" content="从双臂抓取、双轮平衡到三段式爬梯，查看七个项目的实物、结构和程序。">
+<meta property="og:image" content="https://202341052062.github.io/robotics-portfolio/images/dual-arm-2.webp">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<script defer src="projects.js"></script><script defer src="main.js"></script>
 </head>
 <body id="top">
-<header><div class="wrap nav">
-<a class="logo" href="#top"><img width="34" height="34" src="icon.svg" alt="">郑汪楠</a>
-<nav aria-label="主导航"><a href="#work">项目</a><a href="#lab">实验</a><a href="#honors">成果</a><a href="#about">关于我</a></nav>
-<a class="code" href="https://github.com/202341052062/robotics-portfolio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></svg>GitHub</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top" aria-label="郑汪楠，回到顶部"><img src="icon.svg" width="34" height="34" alt="">郑汪楠</a>
+<nav aria-label="主导航"><a href="#work">项目</a><a href="#honors">成果</a><a href="#about">关于我</a></nav>
+<a class="gh" href="https://github.com/202341052062/robotics-portfolio" target="_blank" rel="noopener" aria-label="GitHub 项目目录"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.53.11-3.19 0 0 1.01-.32 3.3 1.23a11.6 11.6 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.89.11 3.19.77.84 1.24 1.92 1.24 3.23 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.23v3.05c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
 </div></header>
 <main>
-<section class="wrap intro" aria-label="个人介绍">
-<div class="leading">
-<div class="eyebrow"><span></span>通信工程 · 2027 届本科</div>
+<section class="wrap hero">
+<div class="lead">
+<div class="over"><i></i>通信工程本科　/　2027 届</div>
 <h1>郑汪楠<span>.</span></h1>
 <h2>嵌入式开发与机器人系统</h2>
-<p>我在集美大学诚毅学院学习通信工程，主持过两项省级大创。做机器人时，我用 C 写主控固件，用 Python 回放传感器数据，把整机联调中的问题拆成可以重复验证的实验。</p>
-<div class="actions"><a class="primary" href="#work">查看 7 个项目</a><a href="#lab">动手验证</a></div>
+<p>我在集美大学诚毅学院学习通信工程，主持过两项省级大创。我用 C 编写主控程序，调试传感器和机械臂，让家庭机器人能按语音指令夹取物品。</p>
+<div class="actions"><a class="primary" href="#work">浏览项目 <span aria-hidden="true">↓</span></a><a class="plain" href="#honors">竞赛与成果</a></div>
 </div>
-<figure class="spot">
-<button class="frame" data-open="esp-hi" aria-label="查看 ESP-Hi 项目详情"><img id="hero" src="images/esp-hi.webp" alt="ESP-Hi 桌面陪伴机器人" fetchpriority="high" width="1280" height="720">
-<span class="corners" aria-hidden="true"></span></button>
-<figcaption><div aria-live="polite"><b id="heroName">ESP-Hi</b><span id="heroDesc">桌面陪伴机器人</span></div>
-<div class="choices" role="group" aria-label="切换实物照片"></div></figcaption>
-</figure>
+<div class="blueprint">
+<div class="drawing" data-pose="1"><div class="draftLabel">FIG. 01 &nbsp; / &nbsp; DUAL ARM</div>
+<button id="model" data-open="dual-arm" aria-label="查看双剑合臂项目"><img fetchpriority="high" width="1669" height="1106" src="images/dual-arm-2.webp" alt="双剑合臂的机械臂设计模型"></button>
+<span class="mark one">末端夹爪</span><span class="mark two">舵机关节</span></div>
+<div class="modelbar"><a href="#project-dual-arm" data-open="dual-arm">双剑合“臂” <b>↗</b></a><div class="views" role="group" aria-label="切换机械臂视图"><button data-pose="1" aria-pressed="true">结构</button><button data-pose="2" aria-pressed="false">夹爪</button><button data-pose="0" aria-pressed="false">实物</button></div></div>
+</div>
 </section>
-<div class="wash"><section class="wrap section" id="work">
-<div class="sectionHead"><div><small>PROJECTS</small><h2>项目经历</h2></div>
-<div class="filters" aria-label="筛选项目" role="group">
-<button aria-pressed="true" data-filter="全部">全部 7</button><button aria-pressed="false" data-filter="代码">有代码</button><button aria-pressed="false" data-filter="大创">省级大创</button><button aria-pressed="false" data-filter="竞赛">竞赛</button><button aria-pressed="false" data-filter="课程">课程设计</button></div></div>
-<div id="cards" class="cards"></div>
-<div id="other"><h3>团队原型与设计记录</h3><div class="cards" id="additional"></div></div>
-<noscript><a href="https://github.com/202341052062/robotics-portfolio">在 GitHub 查看全部项目和实物照片</a></noscript>
-</section></div>
-<section class="lab" id="lab"><div class="wrap section">
-<div class="sectionHead"><div><small>OFFLINE LAB</small><h2>动手验证</h2></div>
-<div class="labnav" role="group" aria-label="实验选择">
-<button data-lab="rescue" aria-pressed="true">救援判定</button><button data-lab="voice" aria-pressed="false">音频分帧</button><button data-lab="cabinet" aria-pressed="false">柜体遥测</button>
+<section id="work"><div class="wrap">
+<div class="sectionhead"><div><div class="label">PROJECTS</div><h2>项目作品</h2></div>
+<div class="filters" role="group" aria-label="筛选项目">
+<button data-filter="全部" aria-pressed="true">全部 <span>7</span></button><button data-filter="有源码" aria-pressed="false">有源码</button><button data-filter="大创" aria-pressed="false">省级大创</button><button data-filter="竞赛" aria-pressed="false">团队竞赛</button><button data-filter="课程设计" aria-pressed="false">课程设计</button>
 </div></div>
-<div id="rescue" class="panel">
-<h3>多等两帧，会错过什么？</h3>
-<p>比较同一组合成数据在不同连续帧数下的表现。每帧需要至少两种独立模态有效、置信度超过 0.75，相邻帧间隔超过 150 ms 就重新计数。</p>
-<div class="experiment"><div class="controls"><div class="windows" role="group" aria-label="连续帧数"><button data-w="1" aria-pressed="false">1 帧</button><button data-w="3" aria-pressed="true">3 帧</button><button data-w="5" aria-pressed="false">5 帧</button></div>
-<div id="stats" role="status"></div><p id="reason"></p></div>
-<div><div class="plot" id="plot"></div><div class="legend"><i></i>已提示<i></i>未提示<i></i>误报</div></div></div>
-<p class="note">合成回放有 4 个目标片段、3 个无目标片段。图中列出 19 帧，已剔除 350 ms 的乱序包。右侧是首次提示时刻。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/vitaseeker/compare.py" target="_blank" rel="noopener">查看样本与判定代码</a></p>
-<div class="timing"><h3>同样三帧，换个上报间隔会怎样？</h3>
-<p>固定视觉和雷达有效、分数 0.83，单独观察三帧。K210 旧脚本至少间隔 600 ms 才检查一次发送条件，实际报文只有坐标和方向。这里借用时间间隔，另行构造融合分数。</p>
-<div class="windows" role="group" aria-label="三帧输入间隔"><button data-period="100">100 ms</button><button data-period="150">150 ms</button><button data-period="151">151 ms</button><button data-period="600">600 ms</button></div>
-<div id="timingResult" role="status"></div><p class="note">150 ms 是本次实验设定的上限。传感器的采集、融合和上报可能各有不同的周期。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/vitaseeker/cadence.py" target="_blank" rel="noopener">运行时间间隔对照</a></p></div>
-</div>
-<div class="panel" id="voice" hidden>
-<h3>256 字节的音频为什么要拆成两帧？</h3>
-<p>ESP-Hi 的串口帧只有一个字节表示载荷长度，最多能写 255。16 位单声道采样需要两个字节，按采样点切分后，每帧最多装 254 字节。</p>
-<div class="experiment"><div class="controls"><label for="bytes">输入长度（字节）</label>
-<div class="windows" role="group" aria-label="输入长度预设"><button data-size="254">254</button><button data-size="256">256</button><button data-size="1024">1024</button></div>
-<input id="bytes" type="range" min="2" step="2" max="2048" value="1024"><output id="byteCount" for="bytes"></output></div>
-<div id="packets" role="status"></div></div>
-<p class="note">每帧另有 2 字节同步头、1 字节长度和 1 字节校验码。线路按 1 Mbps、8N1 估算，每字节占 10 位，不含排队或处理时间。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/esp-hi/voice.py" target="_blank" rel="noopener">Python 重组</a> <a href="https://github.com/202341052062/robotics-portfolio/blob/main/esp-hi/pcm_frame.c" target="_blank" rel="noopener">C 分帧</a></p>
-</div>
-<div class="panel" id="cabinet" hidden>
-<h3>改变一个读数，状态会变吗？</h3>
-<p>从课程设计的 C 程序中选出四组相邻边界样本。固定其他输入，切换温度，观察发给网页端的风险评分和等级。</p>
-<div class="experiment"><div class="controls">
-<div class="windows" role="group" aria-label="温度样本"><button data-case="0">29.6 °C</button><button data-case="1">29.8 °C</button><button data-case="2">33.2 °C</button><button data-case="3">33.3 °C</button></div>
-<div id="level" role="status"></div></div>
-<div><div class="scale"><span>正常 0–34</span><span>预警 35–64</span><span>险情 65–100</span></div><div class="track"><i id="marker"></i></div><code id="wire"></code></div></div>
-<p class="note">固定测试样本的遥测字段节选。这里的分数来自课程设计，仅用于离线验证。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/cabinet/check_fixture.py" target="_blank" rel="noopener">查看 C 与 Python 联测</a></p>
-<div class="timing"><h3>评分变了，为什么来源没变？</h3><p>在另一组离线测试中，烟雾分项达到 100 时，总分为 76。再加入闯入事件，规则把总分抬到 90。此时烟雾和门磁分项同为 100，代码只在遇到更大值时才更换来源，因此仍显示先被检查的烟雾。</p>
-<p class="note">单一来源字段不能还原所有触发条件，还要检查事件标志。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/cabinet/test_fuzzy.c" target="_blank" rel="noopener">查看并发异常测试</a></p></div>
-</div>
+<p role="status" id="count" class="sr"></p>
+<div id="cards" class="grid"></div>
+<div id="team"><h3>团队作品</h3><div class="grid" id="more"></div></div>
+<noscript><a href="https://github.com/202341052062/robotics-portfolio">浏览 GitHub 图文目录</a></noscript>
 </div></section>
-<section class="wrap section honors" id="honors">
-<div><small>SELECTED HONORS</small><h2>竞赛与成果</h2><p>2025 年的双臂家庭机器人和 2026 年的桌面智宠，分别获得中国高校智能机器人创意大赛全国二等奖。</p><p><a class="text" href="#project-dual-arm">查看双臂原型</a>　<a class="text" href="#project-esp-hi">查看桌面智宠</a></p></div>
-<div class="list">
-<h3>团队竞赛</h3>
+<section class="wrap split" id="honors">
+<div><div class="label">AWARDS</div><h2>竞赛与成果</h2></div>
+<div class="list"><h3>团队竞赛</h3>
 <dl>
-<dt>中国高校智能机器人创意大赛<em>2026 · ESP智宠　/　2025 · 智家精灵</em></dt><dd>全国二等奖 × 2</dd>
-<dt>中国机器人及人工智能大赛<em>2025、2026 · 机器人创新赛</em></dt><dd>全国三等奖 × 2</dd>
-<dt>中美青年创客大赛总决赛<em>2025 · 主赛道 · 攀登者</em></dt><dd>三等奖</dd>
-<dt>全国大学生嵌入式芯片与系统设计竞赛<em>2026 · 芯片应用赛道 · ESP32-S3 智宠</em></dt><dd>南部赛区三等奖</dd>
-<dt>国际大学生智能农业装备创新大赛<em>2025 · MasterFarmer</em></dt><dd>优秀奖</dd>
-<dt>福建省“挑战杯”大学生课外学术科技作品竞赛<em>2025 · 高空爬壁作业机器人</em></dt><dd>省赛三等奖</dd></dl>
+<dt>中国高校智能机器人创意大赛<small>2026　桌面陪伴机器人　·　2025　双臂家庭机器人</small></dt><dd>全国二等奖 × 2</dd>
+<dt>中国机器人及人工智能大赛<small>2025、2026　机器人创新赛</small></dt><dd>全国三等奖 × 2</dd>
+<dt>中美青年创客大赛全国总决赛<small>2025　楼梯清洁机器人</small></dt><dd>三等奖</dd>
+<dt>全国大学生嵌入式芯片与系统设计竞赛<small>2026　基于 ESP32-S3 的桌面智宠</small></dt><dd>南部赛区三等奖</dd>
+<dt>国际大学生智能农业装备创新大赛<small>2025　交错种植田间管理机器人</small></dt><dd>优秀奖</dd>
+<dt>福建省“挑战杯”大学生课外学术科技作品竞赛<small>2025　高空爬壁作业机器人</small></dt><dd>省赛三等奖</dd>
+</dl>
 <h3>个人竞赛与创新实践</h3>
-<dl><dt>蓝桥杯 · 单片机设计与开发大学组<em>2025</em></dt><dd>福建赛区二等奖</dd>
-<dt>福建省大学生创新创业训练计划<em>双剑合“臂” · 2025.07 结题<br>VitaSeeker · 2026.06 结题</em></dt><dd>主持两项</dd>
-<dt>DeepRover 家庭机器人智能交互系统软件 V1.0<em>2025 · 计算机软件著作权登记</em></dt><dd>共同著作权人</dd></dl>
-</div>
-</section>
-<div class="wash">
-<section id="about" class="wrap section about">
-<div><small>ABOUT</small><h2>关于我</h2></div>
-<div><h3>集美大学诚毅学院 · 信息工程系</h3><p>通信工程本科，预计 2027 年 7 月毕业。2024 年 10 月至 2025 年 10 月担任智能机器人技术协会副社长，曾获集美大学三好学生和学院优秀学生干部。</p>
-<p>做整机联调时，我喜欢先把问题缩小到一段可以重放的输入。比如给串口接收器喂同一串字节，再改变每次读取的长度，检查它能否还原相同的记录。</p>
-<div class="actions"><a class="primary" href="https://github.com/202341052062/robotics-portfolio" target="_blank" rel="noopener">GitHub 仓库</a><a href="robotics-portfolio.zip" download>下载源码 ZIP</a></div>
-<p class="caption">解压后在仓库根目录执行 <code>python demo.py</code>（Python 3.10+）。4 个项目附可运行的模块或示例，3 个项目提供团队设计与原型记录。合成实验用于检验程序逻辑，不能推算实机性能。</p></div>
-</section></div></main>
-<footer><div class="wrap">郑汪楠 · 嵌入式与机器人作品集<a href="#top">返回顶部</a></div></footer>
-<dialog id="details" aria-labelledby="dialogtitle"><div class="dialogbody"><button class="close" aria-label="关闭项目详情" autofocus>×</button><div id="detail"></div></div></dialog>
+<dl><dt>蓝桥杯 · 单片机设计与开发大学组<small>2025</small></dt><dd>福建赛区二等奖</dd>
+<dt>福建省大学生创新创业训练计划<small>2026　多模态救援机器人　·　2025　双臂家庭机器人</small></dt><dd>主持两项，均已结题</dd>
+<dt>DeepRover 家庭机器人智能交互系统软件 V1.0<small>2025　计算机软件著作权登记</small></dt><dd>共同著作权人</dd></dl>
+</div></section>
+<section id="about"><div class="wrap split"><div><div class="label">ABOUT</div><h2>关于我</h2></div>
+<div><h3>集美大学诚毅学院 · 信息工程系</h3><p>我就读于通信工程专业，预计 2027 年 7 月毕业。2024 年 10 月至 2025 年 10 月担任智能机器人技术协会副社长，曾获集美大学三好学生、学院优秀学生干部。</p>
+<p>我关注嵌入式软件、设备通信和机器人控制。做项目时，我会把整机上遇到的问题拆开检查，比如从串口的一段数据追到控制板上的一个动作。四个项目的代码与测试已经分别整理到 GitHub。</p>
+<div class="actions"><a class="primary" href="https://github.com/202341052062/robotics-portfolio" target="_blank" rel="noopener">GitHub 项目目录 ↗</a><a class="plain" href="robotics-portfolio.zip" download>下载四个项目源码</a></div></div>
+</div></section></main>
+<footer><div class="wrap">郑汪楠　/　嵌入式与机器人作品集<a href="#top">返回顶部 ↑</a></div></footer>
+<dialog id="details" aria-labelledby="projectTitle"><div class="dialogbar"><span id="position"></span><div><button data-skip="-1" aria-label="上个项目">‹</button><button data-skip="1" aria-label="下个项目">›</button><button id="close" aria-label="关闭项目" autofocus>×</button></div></div><div id="content"></div></dialog>
+<dialog id="viewer" aria-label="大图浏览"><div class="lightbar"><span id="lightName"></span><button id="fit" aria-label="放大或还原">放大</button><button id="dismiss" aria-label="关闭大图" autofocus>×</button></div><div class="canvas"><img id="large" alt=""></div><div class="lightnav"><button data-shift="-1" aria-label="上一张">‹</button><span id="lightCount"></span><button data-shift="1" aria-label="下一张">›</button></div></dialog>
 </body></html>
