@@ -30,7 +30,6 @@ def packetize_pcm16(pcm):
         yield encode(pcm[start:start+PCM_CHUNK])
 
 
-
 # 作品集整理阶段新增。可选统计，字段口径见 README。
 @dataclass
 class ReceptionStats:

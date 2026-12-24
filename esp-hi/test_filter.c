@@ -23,5 +23,8 @@ int main(void) {
     assert(kalman_filter_update(&k, NAN, 10.0f, dt) == previous);
     assert(kalman_filter_update(&k, 30.0f, INFINITY, dt) == previous);
     assert(k.P_00 == variance);
+    const float jitter = 0.00505f;
+    kalman_filter_predict(&k, 0.8f, jitter);
+    assert(k.dt == jitter);
     return 0;
 }

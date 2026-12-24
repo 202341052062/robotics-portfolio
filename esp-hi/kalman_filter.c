@@ -56,10 +56,8 @@ static int state_ok(const kalman_1d_t *kf)
 
 static void predict_step(kalman_1d_t *kf, float new_rate, float dt)
 {
-    /* 采样周期有变化时更新 dt */
-    if (fabsf(dt - kf->dt) > 0.0001f) {
-        kf->dt = dt;
-    }
+    /* Record the exact interval used below, including sub-0.1 ms jitter. */
+    kf->dt = dt;
 
     /* ========== 步骤1: 预测 ========== */
     /* 状态预测: angle += (rate - bias) * dt */

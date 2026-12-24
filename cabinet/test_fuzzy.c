@@ -40,6 +40,30 @@ int main(void) {
     x.smoke = 100;
     r = evaluate(x); assert(r.fr[2] == 100);
     x.env_valid = 1; x.temp_x10 = 200;
+    /* Separate current-card status from the historical deny counter.
+     * The sweep below varies them together and cannot isolate these rules. */
+    x.smoke = 0;
+    x.card = FZ_CARD_DENY;
+    x.deny_cnt = 0;
+    assert(evaluate(x).risk >= 60);
+    x.card = FZ_CARD_NONE;
+    x.deny_cnt = 2;
+    assert(evaluate(x).risk >= 85);
+    x.deny_cnt = 0;
+    assert(evaluate(x).risk == 0);
+
+    /* Different mechanisms: single-factor floor vs. event override. */
+    x.smoke = 100;
+    r = evaluate(x);
+    assert(r.fr[2] == 100 && r.mod[0] == 90 && r.risk == 76);
+    assert(r.src == FZ_SRC_SMOKE);
+    x.intrusion = x.door = 1;
+    r = evaluate(x);
+    assert(r.risk == 90 && r.fr[4] == 100);
+    assert(r.src == FZ_SRC_SMOKE);  /* equal maxima, first index wins */
+    x.intrusion = x.door = 0;
+    x.smoke = 0;
+    puts("independent card checks and tied maxima: passed");
     unsigned cases = 0;
     for (int armed = 0; armed <= 1; ++armed)
         for (int smoke = 0; smoke <= 100; ++smoke)

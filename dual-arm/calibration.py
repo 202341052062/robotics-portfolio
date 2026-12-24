@@ -1,4 +1,4 @@
-from math import isfinite
+from math import hypot, isfinite
 
 
 def fit(points):
@@ -8,8 +8,12 @@ def fit(points):
         raise ValueError('nonfinite reference')
     ax, ay, bx, by = x1-x, y1-y, x2-x, y2-y
     det = ax*by - ay*bx
-    if not isfinite(det) or abs(det) < 1e-9:
-        raise ValueError('collinear reference points')
+    # Use the longest edge to make the degeneracy check independent of units
+    # and vertex order. |det| / L**2 is the minimum altitude divided by L.
+    edge = max(hypot(ax, ay), hypot(bx, by), hypot(x2-x1, y2-y1))
+    if (not isfinite(det) or not isfinite(edge) or not edge
+            or abs(det) / edge / edge < 1e-9):
+        raise ValueError('degenerate reference triangle')
 
     def project(px, py):
         if not isfinite(px) or not isfinite(py):

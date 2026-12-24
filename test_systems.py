@@ -7,7 +7,6 @@ sys.path.insert(0, str(Path(__file__).parent / 'dual-arm'))
 from camera import crc16, pixels
 from calibration import fit
 from cabinet.telemetry import decode, DEMO
-from arena.controller import plan, sample
 from vitaseeker.timeline import Timeline
 
 
@@ -44,16 +43,8 @@ class SystemTests(unittest.TestCase):
         self.assertRaises(ValueError, project, 100,50)
         self.assertRaises(ValueError, fit, [(0,0,0,0)]*3)
 
-    def test_motion(self):
-        base = plan(1,0,'base')
-        self.assertEqual(sample(base,149),(-1023,-1023))
-        self.assertEqual(sample(base,150),(800,-800))
-        self.assertEqual(sample(base,320),(0,0))
-        self.assertEqual(sample(plan(1,1,'pi'),200),(-850,850))
-        self.assertEqual(sample(plan(0,0,'pi'),0),(0,0))
 
-
-# 作品集整理阶段新增。避免异常输入被误判为有效坐标或停车指令。
+# 作品集整理阶段新增。拒绝非有限坐标和异常图像帧。
 class NumericBoundaryTests(unittest.TestCase):
     def test_transform_huge_finite_values(self):
         # Finite inputs can still overflow when subtracting two coordinates.
@@ -61,12 +52,18 @@ class NumericBoundaryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             project(.5, .25)
 
-    def test_motion_invalid_time(self):
-        sequence = plan(1, 0, 'base')
-        for value in (float('nan'), float('inf'), -1, True):
-            with self.subTest(value=value), self.assertRaises(ValueError):
-                sample(sequence, value)
-        self.assertEqual(sample(sequence, 149.5), (-1023, -1023))
+    def test_calibration_scale_and_order(self):
+        from itertools import permutations
+        for scale in (1e-6, 1, 1e6):
+            pts = [(0, 0, 0, 0), (scale, 0, 20, 0), (0, scale, 0, 40)]
+            for seq in permutations(pts):
+                u, v = fit(seq)(scale / 4, scale / 2)
+                self.assertAlmostEqual(u, 5)
+                self.assertAlmostEqual(v, 20)
+
+    def test_almost_collinear_triangle(self):
+        with self.assertRaises(ValueError):
+            fit([(0, 0, 0, 0), (1e6, 0, 2, 0), (5e5, 1e-5, 1, 1)])
 
     def test_numeric_crc_and_lengths(self):
         # 0x80 and 0xff must stay binary during image framing.

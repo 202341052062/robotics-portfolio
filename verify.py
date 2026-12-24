@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 TARGETS = (
     ('cabinet', 'fuzzy', 'test_fuzzy'),
     ('cabinet', 'fuzzy', 'fixture'),
+    ('esp-hi', 'pcm_frame', 'test_frames'),
     ('esp-hi', 'kalman_filter', 'test_filter'),
     ('esp-hi', 'kalman_filter', 'test_numeric'),
     ('esp-hi', 'kalman_filter', 'motion_trials'),
@@ -39,6 +40,8 @@ def build_and_test(compiler, temp):
         run(cmd, cwd=temp)
         if name == 'fixture':
             python('-m', 'cabinet.check_fixture', str(binary))
+        elif name == 'test_frames':
+            python('esp-hi/check_frames.py', str(binary))
         else:
             run([str(binary)], cwd=temp)
 
@@ -54,6 +57,7 @@ def main():
     python('-m', 'unittest', '-v')
     python('demo.py')
     python('-m', 'vitaseeker.compare')
+    python('-m', 'vitaseeker.cadence')
     with tempfile.TemporaryDirectory(prefix='portfolio-') as folder:
         build_and_test(compiler, Path(folder).resolve())
     print('\nAll offline checks passed.')
