@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>郑汪楠 · 嵌入式与机器人作品集</title>
-<meta name="description" content="郑汪楠，集美大学诚毅学院通信工程 2027 届。查看 ESP-Hi、VitaSeeker、双臂家庭机器人等 8 个项目的原型、个人分工、竞赛成果和 C / Python 实验。">
+<meta name="description" content="郑汪楠，集美大学诚毅学院通信工程 2027 届。查看 ESP-Hi、VitaSeeker、双臂家庭机器人等 7 个项目的原型、个人分工、竞赛成果和 C / Python 实验。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="郑汪楠 · 嵌入式与机器人作品集">
@@ -26,8 +26,8 @@
 <div class="eyebrow"><span></span>通信工程 · 2027 届本科</div>
 <h1>郑汪楠<span>.</span></h1>
 <h2>嵌入式开发与机器人系统</h2>
-<p>我在集美大学诚毅学院学习通信工程，用 C 写主控固件，用 Python 回放传感器数据。我主持了两项省级大创，和队友一起做过双臂抓取与多传感器生命探测。</p>
-<div class="actions"><a class="primary" href="#work">查看 8 个项目</a><a href="#lab">试试交互实验</a></div>
+<p>我在集美大学诚毅学院学习通信工程，主持过两项省级大创。做机器人时，我用 C 写主控固件，用 Python 回放传感器数据，把整机联调中的问题拆成可以重复验证的实验。</p>
+<div class="actions"><a class="primary" href="#work">查看 7 个项目</a><a href="#lab">动手验证</a></div>
 </div>
 <figure class="spot">
 <button class="frame" data-open="esp-hi" aria-label="查看 ESP-Hi 项目详情"><img id="hero" src="images/esp-hi.webp" alt="ESP-Hi 桌面陪伴机器人" fetchpriority="high" width="1280" height="720">
@@ -39,8 +39,9 @@
 <div class="wash"><section class="wrap section" id="work">
 <div class="sectionHead"><div><small>PROJECTS</small><h2>项目经历</h2></div>
 <div class="filters" aria-label="筛选项目" role="group">
-<button aria-pressed="true" data-filter="全部">全部 8</button><button aria-pressed="false" data-filter="大创">省级大创</button><button aria-pressed="false" data-filter="竞赛">竞赛</button><button aria-pressed="false" data-filter="课程">课程设计</button></div></div>
+<button aria-pressed="true" data-filter="全部">全部 7</button><button aria-pressed="false" data-filter="代码">有代码</button><button aria-pressed="false" data-filter="大创">省级大创</button><button aria-pressed="false" data-filter="竞赛">竞赛</button><button aria-pressed="false" data-filter="课程">课程设计</button></div></div>
 <div id="cards" class="cards"></div>
+<div id="other"><h3>团队原型与设计记录</h3><div class="cards" id="additional"></div></div>
 <noscript><a href="https://github.com/202341052062/robotics-portfolio">在 GitHub 查看全部项目和实物照片</a></noscript>
 </section></div>
 <section class="lab" id="lab"><div class="wrap section">
@@ -50,11 +51,15 @@
 </div></div>
 <div id="rescue" class="panel">
 <h3>多等两帧，会错过什么？</h3>
-<p>在同一组观测里切换连续帧数。每帧需要两种独立传感器提供有效读数，且置信度超过 0.75。两帧间隔超过 150 ms 时重新计数。</p>
+<p>比较同一组合成数据在不同连续帧数下的表现。每帧需要至少两种独立模态有效、置信度超过 0.75，相邻帧间隔超过 150 ms 就重新计数。</p>
 <div class="experiment"><div class="controls"><div class="windows" role="group" aria-label="连续帧数"><button data-w="1" aria-pressed="false">1 帧</button><button data-w="3" aria-pressed="true">3 帧</button><button data-w="5" aria-pressed="false">5 帧</button></div>
 <div id="stats" role="status"></div><p id="reason"></p></div>
 <div><div class="plot" id="plot"></div><div class="legend"><i></i>已提示<i></i>未提示<i></i>误报</div></div></div>
 <p class="note">合成回放有 4 个目标片段、3 个无目标片段。图中列出 19 帧，已剔除 350 ms 的乱序包。右侧是首次提示时刻。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/vitaseeker/compare.py" target="_blank" rel="noopener">查看样本与判定代码</a></p>
+<div class="timing"><h3>同样三帧，换个上报间隔会怎样？</h3>
+<p>固定视觉和雷达有效、分数 0.83，单独观察三帧。K210 旧脚本至少间隔 600 ms 才检查一次发送条件，实际报文只有坐标和方向。这里借用时间间隔，另行构造融合分数。</p>
+<div class="windows" role="group" aria-label="三帧输入间隔"><button data-period="100">100 ms</button><button data-period="150">150 ms</button><button data-period="151">151 ms</button><button data-period="600">600 ms</button></div>
+<div id="timingResult" role="status"></div><p class="note">150 ms 是本次实验设定的上限。传感器的采集、融合和上报可能各有不同的周期。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/vitaseeker/cadence.py" target="_blank" rel="noopener">运行时间间隔对照</a></p></div>
 </div>
 <div class="panel" id="voice" hidden>
 <h3>256 字节的音频为什么要拆成两帧？</h3>
@@ -63,7 +68,7 @@
 <div class="windows" role="group" aria-label="输入长度预设"><button data-size="254">254</button><button data-size="256">256</button><button data-size="1024">1024</button></div>
 <input id="bytes" type="range" min="2" step="2" max="2048" value="1024"><output id="byteCount" for="bytes"></output></div>
 <div id="packets" role="status"></div></div>
-<p class="note">每帧另有 2 字节同步头、1 字节长度和 1 字节校验码。这里计算的是合成数据的封包长度。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/esp-hi/voice.py" target="_blank" rel="noopener">查看分帧与重组代码</a></p>
+<p class="note">每帧另有 2 字节同步头、1 字节长度和 1 字节校验码。线路按 1 Mbps、8N1 估算，每字节占 10 位，不含排队或处理时间。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/esp-hi/voice.py" target="_blank" rel="noopener">Python 重组</a> <a href="https://github.com/202341052062/robotics-portfolio/blob/main/esp-hi/pcm_frame.c" target="_blank" rel="noopener">C 分帧</a></p>
 </div>
 <div class="panel" id="cabinet" hidden>
 <h3>改变一个读数，状态会变吗？</h3>
@@ -72,7 +77,9 @@
 <div class="windows" role="group" aria-label="温度样本"><button data-case="0">29.6 °C</button><button data-case="1">29.8 °C</button><button data-case="2">33.2 °C</button><button data-case="3">33.3 °C</button></div>
 <div id="level" role="status"></div></div>
 <div><div class="scale"><span>正常 0–34</span><span>预警 35–64</span><span>险情 65–100</span></div><div class="track"><i id="marker"></i></div><code id="wire"></code></div></div>
-<p class="note">展示固定测试样本的遥测字段节选。课程设计数据仅用于离线验证。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/cabinet/check_fixture.py" target="_blank" rel="noopener">查看 C 与 Python 联测</a></p>
+<p class="note">固定测试样本的遥测字段节选。这里的分数来自课程设计，仅用于离线验证。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/cabinet/check_fixture.py" target="_blank" rel="noopener">查看 C 与 Python 联测</a></p>
+<div class="timing"><h3>评分变了，为什么来源没变？</h3><p>在另一组离线测试中，烟雾分项达到 100 时，总分为 76。再加入闯入事件，规则把总分抬到 90。此时烟雾和门磁分项同为 100，代码只在遇到更大值时才更换来源，因此仍显示先被检查的烟雾。</p>
+<p class="note">单一来源字段不能还原所有触发条件，还要检查事件标志。<a href="https://github.com/202341052062/robotics-portfolio/blob/main/cabinet/test_fuzzy.c" target="_blank" rel="noopener">查看并发异常测试</a></p></div>
 </div>
 </div></section>
 <section class="wrap section honors" id="honors">
@@ -81,7 +88,6 @@
 <h3>团队竞赛</h3>
 <dl>
 <dt>中国高校智能机器人创意大赛<em>2026 · ESP智宠　/　2025 · 智家精灵</em></dt><dd>全国二等奖 × 2</dd>
-<dt>中国高校智能机器人创意大赛<em>2025 · 404 Found</em></dt><dd>全国三等奖</dd>
 <dt>中国机器人及人工智能大赛<em>2025、2026 · 机器人创新赛</em></dt><dd>全国三等奖 × 2</dd>
 <dt>中美青年创客大赛总决赛<em>2025 · 主赛道 · 攀登者</em></dt><dd>三等奖</dd>
 <dt>全国大学生嵌入式芯片与系统设计竞赛<em>2026 · 芯片应用赛道 · ESP32-S3 智宠</em></dt><dd>南部赛区三等奖</dd>
@@ -99,9 +105,8 @@
 <div><h3>集美大学诚毅学院 · 信息工程系</h3><p>通信工程本科，预计 2027 年 7 月毕业。2024 年 10 月至 2025 年 10 月担任智能机器人技术协会副社长，曾获集美大学三好学生和学院优秀学生干部。</p>
 <p>做整机联调时，我喜欢先把问题缩小到一段可以重放的输入。比如给串口接收器喂同一串字节，再改变每次读取的长度，检查它能否还原相同的记录。</p>
 <div class="actions"><a class="primary" href="https://github.com/202341052062/robotics-portfolio" target="_blank" rel="noopener">GitHub 仓库</a><a href="robotics-portfolio.zip" download>下载源码 ZIP</a></div>
-<p class="caption">解压后在仓库根目录执行 <code>python demo.py</code>（Python 3.10+）。包含移植的 C 模块、离线示例、测试和原型照片，不含完整烧录工程。</p></div>
+<p class="caption">解压后在仓库根目录执行 <code>python demo.py</code>（Python 3.10+）。4 个项目附可运行的模块或示例，3 个项目提供团队设计与原型记录。合成实验用于检验程序逻辑，不能推算实机性能。</p></div>
 </section></div></main>
 <footer><div class="wrap">郑汪楠 · 嵌入式与机器人作品集<a href="#top">返回顶部</a></div></footer>
 <dialog id="details" aria-labelledby="dialogtitle"><div class="dialogbody"><button class="close" aria-label="关闭项目详情" autofocus>×</button><div id="detail"></div></div></dialog>
 </body></html>
-
