@@ -1,0 +1,13 @@
+*
+!*/
+!README.md
+!.gitignore
+!*.c
+!*.h
+!*.py
+!/.github/workflows/check.yml
+__pycache__/
+build/
+.env*
+!prototype.jpg
+!prototype.png
