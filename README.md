@@ -1,75 +1,40 @@
-# 嵌入式系统与机器人作品集
+# 郑汪楠 · 嵌入式与机器人
 
-[![Offline checks](https://github.com/202341052062/robotics-portfolio/actions/workflows/check.yml/badge.svg)](https://github.com/202341052062/robotics-portfolio/actions/workflows/check.yml)　[项目实物与分工](https://wangnan-robotics.partedtomato.chatgpt.site/#work) · [交互实验](https://wangnan-robotics.partedtomato.chatgpt.site/#lab) · [竞赛成果](https://wangnan-robotics.partedtomato.chatgpt.site/#honors)
+集美大学诚毅学院 · 通信工程 · 2027 届
 
-郑汪楠 · 通信工程 2027 届 · C / Python · STM32 / ESP32
+[浏览个人网站](https://wangnan-robotics.partedtomato.chatgpt.site/)　·　[查看竞赛与成果](https://wangnan-robotics.partedtomato.chatgpt.site/#honors)　·　[下载四个独立项目的源码](https://wangnan-robotics.partedtomato.chatgpt.site/robotics-portfolio.zip)
 
-我做过主控固件、传感器通信和整机联调。这里收录 7 个项目。ESP-Hi 和储物柜各有一个从原工程移植的 C 模块。串口分帧、回放工具和自动测试是后续整理成果。双臂机器人附平面标定示例，另有三项团队原型记录。
+我用 C 开发主控程序，用 Python 检查传感器和通信数据。这里按项目整理了原型、机械结构、网页界面与代码。每个代码仓库都有本地演示、自动测试和实现说明。
 
-## 先运行，再看实现
+## 四个代码仓库
 
-在仓库根目录执行 `python -B demo.py`。需要 Python 3.10 或以上版本，仅依赖标准库。下表给出固定合成输入的预期结果。
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/202341052062/esp-hi-robot"><img src="images/esp-hi.webp" width="440" alt="ESP-Hi 桌面智宠"></a><br><br><strong><a href="https://github.com/202341052062/esp-hi-robot">ESP-Hi 桌面智宠</a></strong><br>双轮平衡与音频传输。查看主控板、底盘分解图和分帧程序。<br><br><a href="https://github.com/202341052062/esp-hi-robot">源码</a>　·　<a href="https://github.com/202341052062/esp-hi-robot/actions">测试</a>　·　<a href="https://wangnan-robotics.partedtomato.chatgpt.site/#project-esp-hi">图集</a></td>
+<td width="50%" valign="top"><a href="https://github.com/202341052062/stm32-smart-cabinet"><img src="images/cabinet-2.webp" width="440" alt="智能储物柜"></a><br><br><strong><a href="https://github.com/202341052062/stm32-smart-cabinet">智能储物柜</a></strong><br>从柜端接线到 Web 页面。查看振动预警、门禁状态和历史趋势。<br><br><a href="https://github.com/202341052062/stm32-smart-cabinet">源码</a>　·　<a href="https://github.com/202341052062/stm32-smart-cabinet/actions">测试</a>　·　<a href="https://wangnan-robotics.partedtomato.chatgpt.site/#project-cabinet">图集</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/202341052062/vitaseeker"><img src="images/vitaseeker.webp" width="440" alt="VitaSeeker 救援机器人"></a><br><br><strong><a href="https://github.com/202341052062/vitaseeker">VitaSeeker 救援机器人</a></strong><br>用视觉、声音和雷达提供目标线索。查看履带机构与多传感器提示规则。<br><br><a href="https://github.com/202341052062/vitaseeker">源码</a>　·　<a href="https://github.com/202341052062/vitaseeker/actions">测试</a>　·　<a href="https://wangnan-robotics.partedtomato.chatgpt.site/#project-vitaseeker">图集</a></td>
+<td width="50%" valign="top"><a href="https://github.com/202341052062/dual-arm-home-robot"><img src="images/dual-arm-2.webp" width="440" alt="双剑合“臂”家庭机器人"></a><br><br><strong><a href="https://github.com/202341052062/dual-arm-home-robot">双剑合“臂”家庭机器人</a></strong><br>从图像坐标到夹取动作。查看夹爪、舵机关节和固定平面标定。<br><br><a href="https://github.com/202341052062/dual-arm-home-robot">源码</a>　·　<a href="https://github.com/202341052062/dual-arm-home-robot/actions">测试</a>　·　<a href="https://wangnan-robotics.partedtomato.chatgpt.site/#project-dual-arm">图集</a></td>
+</tr>
+</table>
 
-| 可复现的问题 | 观察结果 | 实现与验证 |
-| --- | --- | --- |
-| 1,024 字节强转为 8 位长度会怎样？ | 长度变成 0。按 16 位采样点切为 254 × 4 + 8 字节，加帧头和校验共 1,044 字节 | [C 分帧器](esp-hi/pcm_frame.c) · [Python 接收器](esp-hi/voice.py) · [联测](esp-hi/check_frames.py) |
-| 坏行会影响下一行吗？ | 拒绝一行后，从两个分块中恢复评分 55 的记录 | [流式解析](cabinet/stream.py) · [边界测试](test_stream.py) |
-| 三个有效分数一定触发提示吗？ | 间隔上限为 150 ms 时，100 ms 等间隔可触发，600 ms 等间隔每次都会重置 | [时间判定](vitaseeker/timeline.py) · [反例](vitaseeker/cadence.py) |
+### 在电脑上运行
 
-## 三个代表项目
+选择一个仓库，下载并解压后进入该仓库根目录。四个项目都可用 Python 3.10 或以上版本运行，不需要接入设备。
 
-| [ESP-Hi 智宠](esp-hi/README.md) | [智能储物柜](cabinet/README.md) | [VitaSeeker 救援机器人](vitaseeker/README.md) |
-| :--- | :--- | :--- |
-| ![双轮智宠正面](esp-hi/prototype.jpg) | ![传感器与主控接线](cabinet/prototype.jpg) | ![履带救援平台](vitaseeker/prototype.jpg) |
-| 项目负责人 · ESP32-S3 | 课程设计 · STM32F103ZET6 | 项目主持人 · 多传感器融合 |
-| [姿态估计](esp-hi/kalman_filter.c) · [串口分帧](esp-hi/voice.py) | [纯整数模糊评价](cabinet/fuzzy.c) · [遥测解析](cabinet/telemetry.py) | [双模态判定](vitaseeker/replay.py) · [断帧复位](vitaseeker/timeline.py) |
+```sh
+python -B demo.py
+```
 
-## 技术取舍
+完整测试使用各仓库的 `verify.py`。ESP-Hi 和智能储物柜的完整测试还需要 C11 编译器。合成数据用于验证局部逻辑，无法据此推算实机性能。
 
-- **姿态估计**　[五组合成序列](esp-hi/README.md)同时报告均方根误差、峰值与恢复时间。500 ms 缺测期间，预测仍随陀螺仪偏差累积误差。桌面实验未覆盖车轮打滑或机身振动。
-- **储物柜监测**　[并发异常用例](cabinet/test_fuzzy.c)中，烟雾与闯入同时出现，来源字段仍指向烟雾，评分却由闯入规则抬到 90。单个来源字段无法解释全部触发原因。
-- **多模态判定**　[窗口对照](vitaseeker/README.md)里，连续三帧滤掉了孤立干扰，也漏掉了短时目标与断帧目标。比较只使用 7 个手工标注片段。
+## 团队作品
 
-## 其他项目
+<table><tr>
+<td width="33%" valign="top"><a href="stairs/README.md"><img width="300" src="stairs/images/stairs.webp" alt="攀登者"></a><br><b><a href="stairs/README.md">攀登者</a></b><br>三段式机身 · 丝杆升降 · 超声测距</td>
+<td width="33%" valign="top"><a href="crawler/README.md"><img width="300" src="crawler/images/crawler.webp" alt="穿梭者"></a><br><b><a href="crawler/README.md">穿梭者</a></b><br>仿生足 · 齿轮传动 · N20 减速电机</td>
+<td width="33%" valign="top"><a href="field/README.md"><img width="300" src="field/images/field.webp" alt="Master Farmer"></a><br><b><a href="field/README.md">Master Farmer</a></b><br>K210 · 视觉识别 · 双机械臂</td>
+</tr></table>
 
-| 项目 | 工程问题 | 内容 |
-| --- | --- | --- |
-| [双剑合“臂”](dual-arm/README.md) | 从图像坐标到机械臂工作平面 | 省级大创结题 · 平面标定示例 |
-| [Master Farmer](field/README.md) | 交错种植时如何对准作物 | 原型与作业流程 |
-| [穿梭者](crawler/README.md) | 狭小空间如何移动和回传环境数据 | 仿生机构与控制分工 |
-| [攀登者](stairs/README.md) | 清洁与爬梯动作怎样衔接 | 团队参赛项目 · 参与成员 |
-
-## 完整验证
-
-在仓库根目录执行 [verify.py](verify.py)。需要 Python 3.10+ 和 C11 编译器，无第三方 Python 依赖。程序在临时目录编译，任何一项失败都会以非零状态退出。GitHub Actions 用 GCC 和 Clang 分别执行同一入口。
-
-| 环境 | 命令 |
-| --- | --- |
-| Linux，GCC | `python3 -B verify.py --cc gcc` |
-| Windows，Visual Studio 开发者命令提示符 | `python -B verify.py --cc cl` |
-| 仅有 Python | `python -m unittest -v`，再运行 `python demo.py` 和 `python -m vitaseeker.compare`，跳过 C 程序 |
-
-### 验证范围
-
-| 可复现实验 | 重点观察 |
-| --- | --- |
-| [C 端分帧](esp-hi/test_frames.c) | 比较 8 组输入的 C 与 Python 封包结果，按 4 种分块方式核对 32 帧 |
-| [串口流拆包](test_audio_stats.py) | 同一字节流按不同方式送入，载荷与五类统计是否一致 |
-| [连续帧对照](vitaseeker/compare.py) | 三个窗口在同一组时序上的帧误报、事件漏报与首次提示延迟 |
-| [遥测联测](cabinet/check_fixture.py) | 10 组 C 输出按三种分块方式回放，另保留 808 组输入 |
-| [姿态估计](esp-hi/motion_trials.c) | 直接积分与卡尔曼估计的误差、观测缺失与恢复时间 |
-
-所有新增输入均为合成数据。实物照片和团队成果用于说明项目背景，离线实验不提供实机性能结论。
-
-## 代码与数据来源
-
-| 内容 | 材料来源 | 验证范围 |
-| --- | --- | --- |
-| 姿态估计与柜体评价 | 从原 C 工程移除板级依赖，滤波器补充异常输入检查与缺测预测 | 合成样本与离线断言 |
-| 图像、音频、遥测与提示逻辑 | 整理作品集时依据接口和项目报告重写 | 解析、异常输入、时序边界 |
-| 双臂标定 | 补充的固定平面三点标定示例 | 坐标映射与越界拒绝 |
-| 农业、仿生与楼梯机器人 | 团队报告和原型照片 | 设计说明与可复测问题 |
-
-[离线演示](demo.py) · [基础协议测试](test_portfolio.py) · [跨模块测试](test_systems.py) · [边界回归测试](test_boundaries.py)
-
-竞赛结果按团队成绩列示。本仓库不提供可直接烧录的整机固件、训练模型、个人证件或网络配置。
+这三项收录了团队原型与结构设计，点击图片可以查看相关动作和部件。图文记录中未提供完整固件。

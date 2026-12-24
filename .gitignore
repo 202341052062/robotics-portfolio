@@ -1,13 +1,5 @@
-*
-!*/
-!README.md
-!.gitignore
-!*.c
-!*.h
-!*.py
-!/.github/workflows/check.yml
+Thumbs.db
+.DS_Store
 __pycache__/
-build/
 .env*
-!prototype.jpg
-!prototype.png
+.vscode/

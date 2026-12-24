@@ -1,17 +1,18 @@
-# 穿梭者 仿生搜索机器人
+# 穿梭者
 
-**团队原型 · STM32F103C8T6 / N20 / DHT11**
+团队原型 · 仿生足 / 齿轮传动 / N20 减速电机
 
-![仿生足与机身](prototype.png)
+一台模仿昆虫爬行的微型搜索机器人。两侧仿生足周期性触地，把机身上方的空间留给控制板、无线模块和传感器。
 
-## 如何在狭小空间中保留移动能力
+N20 减速电机带动齿轮组，把旋转传到两侧足部。观察齿轮的啮合方向和足端的接地点，就能理解电机的转动怎样带动机身前进。
 
-团队以昆虫足部运动为参考，用减速电机带动仿生足。报告把行走机构、环境采集和无线回传分开描述，主控负责处理遥控输入与传感器读数。与履带式 VitaSeeker 相比，本项目着重讨论小型机构的通过性。
+<table>
+<tr><td colspan="2" align="center"><img alt="低视角实物" src="images/crawler.webp" width="670"><br><b>低视角实物</b><br>从贴近地面的角度看，两侧足端向外展开，机身与地面留有间隙。</td></tr>
+<tr><td width="50%" valign="top"><img alt="齿轮传动" src="images/crawler-2.webp" width="400"><br><b>齿轮传动</b><br>图中两侧的齿轮依次啮合，将电机转动传给不同位置的足部。</td><td width="50%" valign="top"><img alt="足部布局" src="images/crawler-3.webp" width="400"><br><b>足部布局</b><br>从正面看，两侧足部向外伸展，为中间的机身留出空间。</td></tr>
+<tr><td width="50%" valign="top"><img alt="仿生足特写" src="images/crawler-4.webp" width="400"><br><b>仿生足特写</b><br>白色虚线标出一组仿生足。足端周期性接触地面，带动平台移动。</td><td width="50%" valign="top"><img alt="上层布置" src="images/crawler-5.webp" width="400"><br><b>上层布置</b><br>控制板和无线模块安装在行走机构上方，两侧留出足部活动范围。</td></tr>
+</table>
 
-## 联调记录应区分三类问题
+生物启发式搜索救援微型爬行机器人，团队设计与原型记录。
 
-若遥控输入已到达而电机没有动作，应先核对驱动输出。若电机能转而机身停滞，需要观察足部与地面的接触。若移动时环境数据停止更新，则应分别记录传感器采样时间和无线接收时间。
 
-此页依据设计报告与模型照片整理，未保留可验证的整机固件或越障参数。
-
-[返回项目目录](../README.md)
+[查看项目图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-crawler) · [返回总目录](../README.md)
