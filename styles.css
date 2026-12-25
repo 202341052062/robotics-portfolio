@@ -20,3 +20,9 @@ dialog{border:none;border-radius:18px;width:min(1140px,94vw);max-width:none;max-
 #cards[hidden]+#team{margin-top:0}
 @media(max-width:850px){#content{display:flex;flex-direction:column;gap:0}.story{display:contents}.storyIntro{order:-1;margin-bottom:16px}.storyIntro .tags{margin:6px 0 0}.storyIntro h2{margin-bottom:4px}.story h3{margin-top:14px}}
 @media(max-width:400px){.dialogbar{padding:8px 14px}.dialogbar>div{gap:6px}.dialogbar button{width:35px;height:35px}#close{margin-left:8px}.thumbs img{height:32px}}
+
+.replay{display:block;color:#174ec5;background:#eef4ff;border:1px solid #dbe8ff;border-radius:8px;padding:10px 14px;margin:0 0 15px;font-size:15px;font-weight:700;align-self:start}
+.replay:hover{background:#e1ebff;text-decoration:underline}
+.single .turns,.single .tally,[hidden]{display:none!important}
+.filters{justify-content:flex-end}
+@media(max-width:870px){.filters{justify-content:flex-start}}

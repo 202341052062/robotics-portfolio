@@ -4,18 +4,29 @@ const repo='https://github.com/202341052062/';
 const detail=$('#details'),viewer=$('#viewer');
 const pad=n=>String(n).padStart(2,'0');
 const src=(p,i)=>'images/'+p.id+(i?'-'+(i+1):'')+'.webp';
-const names={stairs:'攀登者 · 楼梯清洁机器人',field:'Master Farmer · 田间管理机器人',crawler:'穿梭者 · 仿生搜索机器人'};
-const summaries=[
- '用两块从机分别采集图像和声音，让主控同时处理交互和双轮平衡。',
- '从柜端接线到 Web 监控，在同一页面查看环境变化、门锁状态和报警来源。',
- '履带底盘搭载视觉、雷达与声音模块，帮助搜救人员在遮挡和噪声中寻找目标。',
- '用语音或遥控发出指令，机械臂根据目标位置夹取物品、辅助清洁。',
- '头、身、尾分段抬升，让清洁机器人从一级台阶移动到下一级。',
- '减速电机通过齿轮带动两侧仿生足，让微型平台贴近地面移动。',
- '识别交错种植的作物，调整机械臂位置，演示果实定位与采摘。'
-];
-const title=p=>names[p.id]||p.title;
-const tags=p=>'<div class="tags" aria-label="项目关键词">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>';
+const title=p=>p.title;
+const esc=value=>String(value).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const categories=p=>[p.type,...(p.also||[])];
+const known=new Map([['大创','省级大创'],['竞赛','团队竞赛'],['课程设计','课程设计']]);
+const used=new Set(projects.flatMap(categories));
+const filters=['全部','有源码',...new Set([...known.keys()].filter(t=>used.has(t)).concat([...used]))];
+for(const f of filters){
+ const button=document.createElement('button');
+ button.dataset.filter=f;
+ button.setAttribute('aria-pressed',f==='全部');
+ button.textContent=known.get(f)||f;
+ if(f==='全部'){
+  const count=document.createElement('span');
+  count.textContent=projects.length;
+  button.append(' ',count);
+ }
+ $('.filters').append(button);
+}
+let visibleProjects=projects;
+const scope=p=>visibleProjects.includes(p)?visibleProjects:projects;
+const codeCount=projects.filter(p=>p.repo).length;
+$('#download').textContent='下载 '+codeCount+' 个项目源码';
+const tags=p=>'<div class="tags" aria-label="项目关键词">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
 const turns='<div class="turns"><button data-dir="-1" aria-label="上一张图片">‹</button><button data-dir="1" aria-label="下一张图片">›</button></div>';
 const tile='<svg aria-hidden="true" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="16" height="14" rx="2"/><circle cx="6" cy="5" r="1"/><path d="m2 13 4-4 3 2 4-5 4 5"/></svg>';
 function swipe(el,cb){
@@ -38,11 +49,12 @@ function showCard(p,i){
  card.querySelector('.tally span').textContent=pad(i+1)+' / '+pad(p.pics.length);
  o.setAttribute('aria-label','查看'+img.alt);
 }
-projects.forEach((p,n)=>{
+projects.forEach(p=>{
  const card=document.createElement('article');card.dataset.card=p.id;
+ card.classList.toggle('single',p.pics.length===1);
  card.innerHTML='<div class="preview"><button class="open" data-open="'+p.id+'"><img loading="lazy" alt=""></button><div class="tally">'+tile+'<span aria-live="polite"></span></div>'+turns+'</div>'+
- '<div class="info"><div class="meta">'+p.role+'<i></i>'+p.date+'</div><h3><a data-open="'+p.id+'" href="#project-'+p.id+'">'+title(p)+' <b aria-hidden="true">↗</b></a></h3><p>'+summaries[n]+'</p>'+tags(p)+'</div>';
- (p.repo?$('#cards'):$('#more')).append(card);
+ '<div class="info"><div class="meta">'+esc(p.role)+'<i></i>'+esc(p.date)+'</div><h3><a data-open="'+p.id+'" href="#project-'+p.id+'">'+esc(title(p))+' <b aria-hidden="true">↗</b></a></h3><p>'+esc(p.summary)+'</p>'+tags(p)+'</div>';
+ (p.team?$('#more'):$('#cards')).append(card);
  showCard(p,0);
  const change=d=>showCard(p,indices[p.id]+d);
  card.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>change(+b.dataset.dir));
@@ -55,9 +67,10 @@ all('[data-filter]').forEach(b=>b.onclick=()=>{
  all('[data-filter]').forEach(t=>t.setAttribute('aria-pressed',t===b));
  let cnt=0;
  projects.forEach(p=>{
-  const yes=f==='全部'||f===p.type||(f==='有源码'&&p.repo)||(f==='竞赛'&&p.id==='dual-arm');
+  const yes=f==='全部'||categories(p).includes(f)||(f==='有源码'&&p.repo);
   $('[data-card="'+p.id+'"]').hidden=!yes;if(yes)cnt++;
  });
+ visibleProjects=projects.filter(p=>!$('[data-card="'+p.id+'"]').hidden);
  $('#team').hidden=!$('#more article:not([hidden])');
  $('#cards').hidden=!$('#cards article:not([hidden])');
  $('#count').textContent='显示 '+cnt+' 个项目';
@@ -74,7 +87,7 @@ function select(i){
  img.src=src(p,slide);img.alt=title(p)+' · '+name;
  $('.zoom').setAttribute('aria-label','放大查看'+name);
  $('.screen .tally').textContent=pad(slide+1)+' / '+pad(p.pics.length);
- $('figcaption').innerHTML='<b>'+name+'</b>'+note;
+ $('figcaption').innerHTML='<b>'+esc(name)+'</b>'+esc(note);
  all('.thumbs button').forEach((b,k)=>b.setAttribute('aria-pressed',k===slide));
  if(viewer.open){
   $('.canvas').classList.remove('expanded');$('#fit').textContent='放大';
@@ -85,13 +98,26 @@ function select(i){
 function shift(dir){select(slide+dir)}
 function render(p,i=0){
  current=p;
- const k=projects.indexOf(p),url=repo+(p.repo||'robotics-portfolio/tree/main/'+p.id);
- $('#position').textContent='项目 '+pad(k+1)+' / '+pad(projects.length)+'　·　'+p.type;
+ const group=scope(p),k=group.indexOf(p),url=repo+(p.repo||'robotics-portfolio/tree/main/'+p.id);
+ $('#position').textContent='项目 '+pad(k+1)+' / '+pad(group.length)+'　·　'+p.type;
  $('#content').innerHTML='<figure><div class="screen"><button class="zoom"><img alt=""><span class="magnify" aria-hidden="true">⤢</span></button><div class="tally"></div>'+turns+'</div>'+
- '<div class="thumbs" role="group" aria-label="项目图片">'+p.pics.map((v,j)=>'<button title="'+v[1]+'" aria-label="'+v[1]+'" data-choice="'+j+'"><img src="'+src(p,j)+'" alt=""></button>').join('')+'</div><figcaption aria-live="polite"></figcaption></figure>'+
- '<div class="story"><div class="storyIntro"><div class="meta">'+p.role+'<i></i>'+p.date+'</div><h2 id="projectTitle">'+title(p)+'</h2>'+tags(p)+'</div><h3>项目简介</h3><p>'+p.intro+'</p><h3>工作原理</h3><p>'+p.how+'</p><h3>'+(p.repo?'我的工作':'团队实践')+'</h3><p>'+p.work+'</p><p class="result">'+p.result+'</p><div class="bottom"><a class="primary" href="'+url+'" target="_blank" rel="noopener">'+(p.repo?'查看项目源码':'查看图文记录')+' ↗</a><button data-next>下个项目 →</button></div></div>';
+ '<div class="thumbs" role="group" aria-label="项目图片">'+p.pics.map((v,j)=>'<button title="'+esc(v[1])+'" aria-label="'+esc(v[1])+'" data-choice="'+j+'"><img src="'+src(p,j)+'" alt=""></button>').join('')+'</div><figcaption aria-live="polite"></figcaption></figure>'+
+ '<div class="story"><div class="storyIntro"><div class="meta">'+esc(p.role)+'<i></i>'+esc(p.date)+'</div><h2 id="projectTitle">'+esc(title(p))+'</h2>'+tags(p)+'</div><h3>项目简介</h3><p>'+esc(p.intro)+'</p><h3>工作原理</h3><p>'+esc(p.how)+'</p><h3>'+(p.team?'团队实践':'我的工作')+'</h3><p>'+esc(p.work)+'</p><p class="result">'+esc(p.result)+'</p><div class="bottom"><a class="primary" href="'+url+'" target="_blank" rel="noopener">'+(p.repo?'查看项目源码':'查看图文记录')+' ↗</a><button data-next>下个项目 →</button></div></div>';
+ if(p.demo){
+  const demo=document.createElement('a');
+  demo.className='replay';
+  demo.href=p.demo.path;
+  demo.target='_blank';
+  demo.rel='noopener';
+  demo.textContent=p.demo.label+' ↗';
+  $('.bottom').before(demo);
+ }
+ all('[data-skip], [data-next]').forEach(button=>button.hidden=group.length<2);
  all('.screen [data-dir]').forEach(b=>b.onclick=()=>shift(+b.dataset.dir));
  all('[data-choice]').forEach(b=>b.onclick=()=>select(+b.dataset.choice));
+ $('.screen').classList.toggle('single',p.pics.length===1);
+ $('.thumbs').hidden=p.pics.length===1;
+ $('.lightnav').hidden=p.pics.length===1;
  $('.zoom').onclick=()=>{viewer.showModal();select(slide)};
  $('[data-next]').onclick=()=>skip(1);
  swipe($('.screen'),shift);
@@ -103,7 +129,8 @@ function openProject(p,i){
  history.pushState({portfolio:true},'','#project-'+p.id);render(p,i);
 }
 function skip(d){
- const p=projects[(projects.indexOf(current)+d+projects.length)%projects.length];
+ const group=scope(current);
+ const p=group[(group.indexOf(current)+d+group.length)%group.length];
  history.replaceState(history.state,'','#project-'+p.id);render(p);$('#close').focus({preventScroll:true});
 }
 function closeProject(){
