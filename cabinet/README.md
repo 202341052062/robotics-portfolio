@@ -1,6 +1,6 @@
 # 智能储物柜
 
-[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/stm32-smart-cabinet)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-cabinet)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-cabinet)　/　[自动测试](https://github.com/202341052062/stm32-smart-cabinet/actions/workflows/check.yml)
+[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/stm32-smart-cabinet)　/　[完整图集](https://202341052062.github.io/robotics-portfolio/#project-cabinet)　/　[自动测试](https://github.com/202341052062/stm32-smart-cabinet/actions/workflows/check.yml)
 
 综合实训课程设计 · STM32 / ESP32 / Web
 
@@ -24,4 +24,4 @@
 
 回放使用合成输入。`#T` 中没有刷卡身份和温湿度有效位，无法只看这一行还原授权过程或判断零值是否有效。
 
-[![智能储物柜](../images/cabinet-2.webp)](https://wangnan-robotics.partedtomato.chatgpt.site/#project-cabinet)
+[![智能储物柜](../images/cabinet-2.webp)](https://202341052062.github.io/robotics-portfolio/#project-cabinet)

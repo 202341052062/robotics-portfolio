@@ -1,6 +1,6 @@
 # 双剑合“臂”家庭机器人
 
-[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/dual-arm-home-robot)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-dual-arm)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-dual-arm)　/　[自动测试](https://github.com/202341052062/dual-arm-home-robot/actions/workflows/check.yml)
+[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/dual-arm-home-robot)　/　[完整图集](https://202341052062.github.io/robotics-portfolio/#project-dual-arm)　/　[自动测试](https://github.com/202341052062/dual-arm-home-robot/actions/workflows/check.yml)
 
 省级大创主持人 · ESP32 / K210 / PWM
 
@@ -23,4 +23,4 @@
 
 [对照实验](https://github.com/202341052062/dual-arm-home-robot/blob/main/layout.py)使用两种布局共同覆盖的三个检查点，[单元测试](https://github.com/202341052062/dual-arm-home-robot/blob/main/test_layout.py)用代数推导出的结果核对。这个数字只描述坐标换算，实物夹取还受视角、目标高度、关节间隙等影响。原主控固件未完整留存。
 
-[![双剑合“臂”家庭机器人](../images/dual-arm-2.webp)](https://wangnan-robotics.partedtomato.chatgpt.site/#project-dual-arm)
+[![双剑合“臂”家庭机器人](../images/dual-arm-2.webp)](https://202341052062.github.io/robotics-portfolio/#project-dual-arm)

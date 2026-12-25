@@ -18,4 +18,4 @@
 2025 年国际大学生智能农业装备创新大赛优秀奖（团队）
 
 
-[查看项目图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-field)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-field) · [返回总目录](../README.md)
+[查看项目图集](https://202341052062.github.io/robotics-portfolio/#project-field) · [返回总目录](../README.md)

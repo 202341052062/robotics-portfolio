@@ -1,6 +1,6 @@
 # VitaSeeker 救援机器人
 
-[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/vitaseeker)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-vitaseeker)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-vitaseeker)　/　[自动测试](https://github.com/202341052062/vitaseeker/actions/workflows/check.yml)
+[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/vitaseeker)　/　[完整图集](https://202341052062.github.io/robotics-portfolio/#project-vitaseeker)　/　[自动测试](https://github.com/202341052062/vitaseeker/actions/workflows/check.yml)
 
 省级大创主持人 · 视觉 / 声源定位 / 毫米波雷达
 
@@ -22,4 +22,4 @@
 
 在[连续帧对照](https://github.com/202341052062/vitaseeker/blob/main/vitaseeker/compare.py)中，稳定目标在 300 ms 出现，单帧规则立刻提示，连续三帧到 500 ms 才提示。短目标仅持续两帧。实验揭示时延与漏报的关系，无法推断真实场景的检测性能。
 
-[![VitaSeeker 救援机器人](../images/vitaseeker.webp)](https://wangnan-robotics.partedtomato.chatgpt.site/#project-vitaseeker)
+[![VitaSeeker 救援机器人](../images/vitaseeker.webp)](https://202341052062.github.io/robotics-portfolio/#project-vitaseeker)
