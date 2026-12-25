@@ -6,6 +6,10 @@
 
 超声测距帮助机头对正台阶。步进电机转动丝杆，滑块带着前段上升。前轮落稳后，中段再抬起，最后尾部跟上。
 
+## 为什么要分三段升降？
+
+前段抬起时需要中段和尾段提供支撑。中段抬升时，前后轮已经分处两级台阶。末段跟进后，整机才能在新的踏面上重新建立支撑。下面的动作图按这个顺序排列。
+
 <table>
 <tr><td width="50%" valign="top"><img alt="三段式结构" src="images/stairs.webp" width="400"><br><b>三段式结构</b><br>前后两组竖直丝杆连接三段平台。电机带动丝杆，滑块沿竖直方向移动。</td><td width="50%" valign="top"><img alt="整机实物" src="images/stairs-2.webp" width="400"><br><b>整机实物</b><br>两道门形支架横跨机身，清扫部件位于底盘下方。</td></tr>
 <tr><td width="50%" valign="top"><img alt="① 前段抬起" src="images/stairs-3.webp" width="400"><br><b>① 前段抬起</b><br>前轮到达上一级踏面，中段和尾部仍支撑在下一级。</td><td width="50%" valign="top"><img alt="② 中段抬升" src="images/stairs-4.webp" width="400"><br><b>② 中段抬升</b><br>前段与尾段分别支撑在两级台阶上，中间平台沿丝杆抬起。</td></tr>
