@@ -19,4 +19,4 @@
 2025 年中美青年创客大赛全国总决赛三等奖（团队）
 
 
-[查看项目图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-stairs) · [返回总目录](../README.md)
+[查看项目图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-stairs)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-stairs) · [返回总目录](../README.md)

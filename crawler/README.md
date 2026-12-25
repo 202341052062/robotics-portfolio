@@ -19,4 +19,4 @@ N20 减速电机带动齿轮组，把旋转传到两侧足部。观察齿轮的�
 生物启发式搜索救援微型爬行机器人，团队设计与原型记录。
 
 
-[查看项目图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-crawler) · [返回总目录](../README.md)
+[查看项目图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-crawler)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-crawler) · [返回总目录](../README.md)

@@ -1,6 +1,6 @@
 # 郑汪楠 · 嵌入式开发与机器人系统
 
-集美大学诚毅学院 · 通信工程 · 2027 届　｜　[个人作品集](https://wangnan-robotics.partedtomato.chatgpt.site/)　[竞赛与成果](https://wangnan-robotics.partedtomato.chatgpt.site/#honors)　[打包下载源码](https://wangnan-robotics.partedtomato.chatgpt.site/robotics-portfolio.zip)
+集美大学诚毅学院 · 通信工程 · 2027 届　｜　[个人作品集](https://wangnan-robotics.partedtomato.chatgpt.site/)　[备用站](https://202341052062.github.io/robotics-portfolio/)　[竞赛与成果](https://202341052062.github.io/robotics-portfolio/#honors)　[打包下载源码](https://202341052062.github.io/robotics-portfolio/robotics-portfolio.zip)
 
 我用 C 开发主控程序，用 Python 回放传感器和通信数据。这里选了四个能在电脑上复现的问题。点击项目名进入独立仓库，点击代码链接直接查看实现。
 
@@ -18,7 +18,7 @@
 <td width="35%" align="center"><a href="https://github.com/202341052062/stm32-smart-cabinet"><img src="images/cabinet-2.webp" width="340" alt="智能储物柜"></a></td>
 <td valign="top"><strong><a href="https://github.com/202341052062/stm32-smart-cabinet">智能储物柜</a></strong><br><sub>综合实训课程设计 · STM32 / ESP32 / Web</sub><br><br>
 <b>柜门同样打开，为什么一次是 18 分，另一次是 90 分？</b><br>我把环境与门禁数据接到监控页面。切换授权开门和异常开门两组输入，可以看到门磁和闯入标志各自的作用。<br><br>
-<a href="https://github.com/202341052062/stm32-smart-cabinet/blob/main/cabinet/fuzzy.c">评分函数</a>　·　<a href="https://github.com/202341052062/stm32-smart-cabinet/blob/main/cabinet/stream.py">遥测接收</a>　·　<a href="https://wangnan-robotics.partedtomato.chatgpt.site/cabinet-replay.html#authorized">场景回放</a><br>
+<a href="https://github.com/202341052062/stm32-smart-cabinet/blob/main/cabinet/fuzzy.c">评分函数</a>　·　<a href="https://github.com/202341052062/stm32-smart-cabinet/blob/main/cabinet/stream.py">遥测接收</a>　·　<a href="https://202341052062.github.io/robotics-portfolio/cabinet-replay.html#authorized">场景回放</a><br>
 <a href="cabinet/README.md">怎么读这段代码</a>　·　<a href="https://github.com/202341052062/stm32-smart-cabinet/actions/workflows/check.yml">自动测试</a>　·　<a href="https://wangnan-robotics.partedtomato.chatgpt.site/#project-cabinet">原型图集</a></td>
 </tr>
 <tr>
@@ -39,7 +39,7 @@
 
 ## 在电脑上复现
 
-[下载源码包](https://wangnan-robotics.partedtomato.chatgpt.site/robotics-portfolio.zip)并解压。用 Python 3.10 或更高版本进入任一项目目录运行 `python -B demo.py`。四个演示都使用标准库，无需连接设备。
+[下载源码包](https://202341052062.github.io/robotics-portfolio/robotics-portfolio.zip)并解压。用 Python 3.10 或更高版本进入任一项目目录运行 `python -B demo.py`。四个演示都使用标准库，无需连接设备。
 
 | 想观察的现象 | 在对应仓库的根目录运行 | 观察点 |
 | --- | --- | --- |

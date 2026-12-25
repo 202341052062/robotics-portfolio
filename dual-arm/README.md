@@ -1,6 +1,6 @@
 # 双剑合“臂”家庭机器人
 
-[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/dual-arm-home-robot)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-dual-arm)　/　[自动测试](https://github.com/202341052062/dual-arm-home-robot/actions/workflows/check.yml)
+[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/dual-arm-home-robot)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-dual-arm)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-dual-arm)　/　[自动测试](https://github.com/202341052062/dual-arm-home-robot/actions/workflows/check.yml)
 
 省级大创主持人 · ESP32 / K210 / PWM
 

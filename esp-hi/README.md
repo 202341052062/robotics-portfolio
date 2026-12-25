@@ -1,6 +1,6 @@
 # ESP-Hi 桌面智宠
 
-[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/esp-hi-robot)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-esp-hi)　/　[自动测试](https://github.com/202341052062/esp-hi-robot/actions/workflows/check.yml)
+[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/esp-hi-robot)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-esp-hi)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-esp-hi)　/　[自动测试](https://github.com/202341052062/esp-hi-robot/actions/workflows/check.yml)
 
 项目负责人 · ESP32-S3 / FreeRTOS / C
 

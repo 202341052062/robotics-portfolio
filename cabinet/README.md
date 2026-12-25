@@ -1,6 +1,6 @@
 # 智能储物柜
 
-[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/stm32-smart-cabinet)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-cabinet)　/　[自动测试](https://github.com/202341052062/stm32-smart-cabinet/actions/workflows/check.yml)
+[项目目录](../README.md)　/　[独立仓库](https://github.com/202341052062/stm32-smart-cabinet)　/　[完整图集](https://wangnan-robotics.partedtomato.chatgpt.site/#project-cabinet)　[备用图集](https://202341052062.github.io/robotics-portfolio/#project-cabinet)　/　[自动测试](https://github.com/202341052062/stm32-smart-cabinet/actions/workflows/check.yml)
 
 综合实训课程设计 · STM32 / ESP32 / Web
 
@@ -8,7 +8,7 @@
 
 ## 对照三次开门
 
-[打开交互回放](https://wangnan-robotics.partedtomato.chatgpt.site/cabinet-replay.html#authorized)，从第 9 条开始点击“下一条”，展开串口报文。`d` 表示门开，`i` 表示闯入标志，`rs` 表示评分，`sc` 表示主要来源。
+[打开交互回放](https://202341052062.github.io/robotics-portfolio/cabinet-replay.html#authorized)，从第 9 条开始点击“下一条”，展开串口报文。`d` 表示门开，`i` 表示闯入标志，`rs` 表示评分，`sc` 表示主要来源。
 
 | 用例 | d / i | rs / sc | 解释 |
 | --- | --- | --- | --- |
